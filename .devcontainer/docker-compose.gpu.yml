@@ -1,0 +1,23 @@
+# SYSTRIX DevStack - GPU 覆盖配置
+# 与 docker-compose.yml 一起使用: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# 或通过 scripts/start-dev.sh / docker/start.sh 自动检测 GPU 后使用
+
+version: "3.9"
+
+services:
+
+  dev:
+    image: systrix-devstack-dev:gpu
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        BASE_IMAGE: nvidia/cuda:12.1.0-base-ubuntu22.04
+        UBUNTU_MIRROR: ${UBUNTU_MIRROR:-http://mirrors.aliyun.com}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

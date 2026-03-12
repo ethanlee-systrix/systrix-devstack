@@ -1,0 +1,80 @@
+# SYSTRIX DevStack - 开发环境编排
+# - VS Code Dev Containers: 直接使用本文件，默认构建 CPU 镜像
+# - 脚本启动: scripts/start-dev.sh 或 docker/start.sh，可按 GPU 选择叠加 docker-compose.gpu.yml
+
+version: "3.9"
+
+services:
+
+  dev:
+    image: systrix-devstack-dev:${DEVSTACK_VARIANT:-cpu}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-ubuntu:22.04}
+        UBUNTU_MIRROR: ${UBUNTU_MIRROR:-http://mirrors.aliyun.com}
+    volumes:
+      - ..:/workspace
+    ports:
+      - "8888:8888"
+      - "5555:5555"
+      - "5557:5557"
+      - "5000:5000"
+      - "5100:5100"
+    tty: true
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 可选服务：按需取消注释
+  # redis:
+  #   image: redis:7
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+
+  # qdrant:
+  #   image: qdrant/qdrant
+  #   ports:
+  #     - "6333:6333"
+  #   volumes:
+  #     - qdrant_data:/qdrant/storage
+
+  # minio:
+  #   image: minio/minio
+  #   command: server /data --console-address ":9001"
+  #   environment:
+  #     MINIO_ROOT_USER: admin
+  #     MINIO_ROOT_PASSWORD: admin123
+  #   ports:
+  #     - "9000:9000"
+  #     - "9001:9001"
+  #   volumes:
+  #     - minio_data:/data
+
+  # mysql:
+  #   image: mysql:8
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: 123456
+  #     MYSQL_DATABASE: systrix
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+
+volumes:
+  postgres_data:
+  # redis_data:
+  # qdrant_data:
+  # minio_data:
+  # mysql_data:

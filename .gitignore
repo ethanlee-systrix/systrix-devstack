@@ -1,0 +1,76 @@
+############################
+# SYSTRIX DevStack gitignore
+############################
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+# .vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Conda / virtual envs
+.conda/
+.venv/
+venv/
+env/
+
+# Node / frontend
+node_modules/
+pnpm-lock.yaml
+npm-debug.log*
+yarn.lock
+.parcel-cache/
+.next/
+out/
+
+# CMake / C++ build
+cmake-build-*/
+build/
+build-*/
+bin/
+obj/
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.exe
+
+# vcpkg
+vcpkg_installed/
+installed/
+packages/
+
+# Logs & temp
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Docker / Dev Containers
+.devcontainer/.env
+.devcontainer/docker-compose.override.yml
+
+# Data / cache (adjust as needed)
+data/
+tmp/
+cache/
+

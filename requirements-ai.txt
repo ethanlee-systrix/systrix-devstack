@@ -1,0 +1,9 @@
+# SYSTRIX DevStack - AI / Python 运行时依赖
+# 与 Dockerfile 中 conda 环境一致，本地也可用: pip install -r requirements-ai.txt
+
+numpy
+opencv-python
+onnxruntime
+ultralytics
+flask
+flask-socketio
